@@ -76,6 +76,10 @@ npm run build:css
 dotnet run --project src/FlexiSheet.Web
 ```
 
+In GitHub Codespaces (or any Dev Containers host) the `.devcontainer` configuration installs
+the .NET 10 SDK, Node.js 22, npm dependencies and Playwright Chromium, and forwards port 5292
+for `dotnet run --project src/FlexiSheet.Web`.
+
 Open the localhost URL printed by .NET. Rebuild CSS after changing the Sass source.
 The generated CSS is committed so running or publishing with .NET alone also works.
 Only the required GOV.UK Frontend styles are compiled, with system fonts and without

@@ -1,0 +1,25 @@
+{
+  "name": "FlexiSheet",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:1-10.0",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+  },
+  "hostRequirements": { "cpus": 4 },
+  "onCreateCommand": "npm ci && npx playwright install --with-deps chromium",
+  "postCreateCommand": "dotnet restore FlexiSheet.sln && npm run build:css",
+  "forwardPorts": [5187, 5292],
+  "portsAttributes": {
+    "5292": { "label": "FlexiSheet (dotnet run)", "onAutoForward": "openBrowser" },
+    "5187": { "label": "Published app (browser tests)", "onAutoForward": "silent" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csdevkit",
+        "ms-dotnettools.csharp",
+        "ms-playwright.playwright",
+        "EditorConfig.EditorConfig"
+      ]
+    }
+  }
+}
